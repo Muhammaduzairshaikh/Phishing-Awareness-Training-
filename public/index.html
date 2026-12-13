@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard — Phishing Awareness Training</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">PhishGuard</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="quiz" role="tab" aria-selected="true">Phishing Simulator</button>
+      <button class="tab-btn" data-tab="analyzer" role="tab" aria-selected="false">URL Analyzer</button>
+      <button class="tab-btn" data-tab="learn" role="tab" aria-selected="false">Learn</button>
+    </nav>
+    <div class="score-badge" id="scoreBadge">Score: 0 / 0</div>
+  </header>
+
+  <main>
+    <!-- QUIZ / SIMULATOR TAB -->
+    <section id="quiz" class="tab-panel active">
+      <div class="panel-intro">
+        <h1>Can you spot the phishing attempt?</h1>
+        <p>Read each message carefully, then decide: is it <strong>phishing</strong> or <strong>legitimate</strong>?</p>
+      </div>
+
+      <div id="quizContainer" class="card" aria-live="polite">
+        <div class="loading" id="quizLoading">Loading scenario…</div>
+      </div>
+
+      <div class="quiz-controls">
+        <button id="prevBtn" class="btn btn-secondary" disabled>← Previous</button>
+        <span id="progressLabel" class="progress-label"></span>
+        <button id="nextBtn" class="btn btn-secondary" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- URL ANALYZER TAB -->
+    <section id="analyzer" class="tab-panel">
+      <div class="panel-intro">
+        <h1>URL &amp; Message Red-Flag Analyzer</h1>
+        <p>Paste a URL or forwarded message link to check it for common phishing indicators.</p>
+      </div>
+
+      <div class="card">
+        <label for="urlInput" class="field-label">URL to analyze</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="e.g. http://appleid-unlock-secure.com/login"
+            maxlength="2048"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="analyzeBtn" class="btn btn-primary">Analyze</button>
+        </div>
+        <p class="hint">This tool only inspects the text of the link you paste — it never visits or contacts the destination.</p>
+
+        <div id="analyzerResult" class="analyzer-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- LEARN TAB -->
+    <section id="learn" class="tab-panel">
+      <div class="panel-intro">
+        <h1>How to Spot Phishing</h1>
+        <p>A quick reference for the warning signs covered in this training.</p>
+      </div>
+
+      <div class="card learn-grid">
+        <div class="learn-item">
+          <h3>🚨 Urgency &amp; Fear</h3>
+          <p>Messages that pressure you to act "immediately" or threaten account loss are designed to short-circuit careful thinking.</p>
+        </div>
+        <div class="learn-item">
+          <h3>🔗 Mismatched Domains</h3>
+          <p>Check that the sender's email domain and any linked URL actually belong to the organization they claim to represent.</p>
+        </div>
+        <div class="learn-item">
+          <h3>🙋 Generic Greetings</h3>
+          <p>"Dear Customer" or "Dear User" instead of your real name can indicate a mass-sent phishing attempt.</p>
+        </div>
+        <div class="learn-item">
+          <h3>💳 Unusual Payment Requests</h3>
+          <p>Requests for gift cards, wire transfers, or bank details via email/SMS are major red flags, especially from "executives."</p>
+        </div>
+        <div class="learn-item">
+          <h3>📎 Unexpected Attachments</h3>
+          <p>Be wary of attachments with executable extensions (.exe, .scr, .js) disguised as documents or forms.</p>
+        </div>
+        <div class="learn-item">
+          <h3>🤐 Secrecy Requests</h3>
+          <p>Legitimate requests rarely ask you to keep them confidential from colleagues or your usual approval process.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PhishGuard — Educational security awareness tool. Built with secure coding practices (OWASP guidelines).</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "type": "phishing",
+    "channel": "email",
+    "from": "IT-Support@secure-helpdesk-alerts.com",
+    "subject": "URGENT: Your mailbox will be suspended in 2 hours",
+    "body": "Dear User,\n\nOur system has detected unusual sign-in activity on your account. To avoid permanent suspension of your mailbox, you must verify your identity immediately by clicking the link below and confirming your password.\n\nVerify Now: http://mail-helpdesk-verification.com/confirm?user=you\n\nFailure to act within 2 hours will result in permanent loss of access.\n\nIT Support Team",
+    "redFlags": [
+      "Artificial urgency and a tight countdown to pressure quick action",
+      "Sender domain does not match any real company domain the user works with",
+      "Link domain differs from the sender's domain",
+      "Generic greeting ('Dear User') instead of the recipient's name",
+      "Threat of account suspension used as a scare tactic"
+    ],
+    "explanation": "This is a classic urgency-based phishing email. Legitimate IT departments rarely demand password re-entry through an emailed link, and the mismatched sender/link domains are a strong giveaway."
+  },
+  {
+    "id": 2,
+    "type": "legitimate",
+    "channel": "email",
+    "from": "no-reply@github.com",
+    "subject": "A new SSH key was added to your GitHub account",
+    "body": "Hi Alex,\n\nA new SSH key was recently added to your GitHub account. If this was you, no further action is needed.\n\nIf you did not add this key, please review your account's security settings immediately at github.com/settings/keys.\n\nThanks,\nThe GitHub Team",
+    "redFlags": [],
+    "explanation": "This message comes from GitHub's real, consistent sending domain, addresses the user by name, does not ask for a password, and directs the user to navigate to the official site rather than clicking an embedded credential-harvesting link."
+  },
+  {
+    "id": 3,
+    "type": "phishing",
+    "channel": "email",
+    "from": "payroll@company-hr-system.net",
+    "subject": "Updated Direct Deposit Form - Action Required",
+    "body": "Hello,\n\nDue to a recent banking system migration, all employees must re-submit their direct deposit information before Friday. Please download and complete the attached form, then reply with your bank account number and routing number.\n\nAttachment: DirectDeposit_Form.exe\n\nHR Payroll Department",
+    "redFlags": [
+      "Requests sensitive banking details to be sent directly by email reply",
+      "Attachment has a .exe extension, not a document format",
+      "Sender domain is a lookalike, not the real corporate domain",
+      "Pressure created by a short deadline ('before Friday')"
+    ],
+    "explanation": "No legitimate payroll process asks employees to email bank details directly, and an .exe attachment disguised as a 'form' is a strong sign of malware delivery."
+  },
+  {
+    "id": 4,
+    "type": "legitimate",
+    "channel": "email",
+    "from": "billing@spotify.com",
+    "subject": "Your Spotify Premium receipt",
+    "body": "Hi,\n\nThanks for being a Spotify Premium subscriber. Your monthly payment of $11.99 was processed successfully on your card ending in 4421.\n\nView your billing history anytime at spotify.com/account.\n\nThe Spotify Team",
+    "redFlags": [],
+    "explanation": "This is a routine transactional receipt from the correct domain, with no links requesting credentials and only a reference to visiting the official account page directly."
+  },
+  {
+    "id": 5,
+    "type": "phishing",
+    "channel": "sms",
+    "from": "+1 (302) 555-0199",
+    "subject": "Package Delivery Alert",
+    "body": "USPS: Your package could not be delivered due to an incomplete address. Update your delivery preferences within 24 hrs or the item will be returned to sender: http://usps-delivery-update.info/track",
+    "redFlags": [
+      "Unofficial short-lived domain unrelated to usps.com",
+      "Urgency and threat of losing the package",
+      "Sent from an unrecognized personal-looking phone number",
+      "Generic message with no tracking number specified"
+    ],
+    "explanation": "Legitimate shipping carriers use their official domains and typically reference a specific tracking number; threats and a suspicious shortened link are classic smishing (SMS phishing) patterns."
+  },
+  {
+    "id": 6,
+    "type": "legitimate",
+    "channel": "email",
+    "from": "security@accounts.google.com",
+    "subject": "New sign-in to your Google Account",
+    "body": "Hi,\n\nYour Google Account was just signed in to from a new Windows device.\n\nIf this was you, you don't need to do anything. If not, we'll help you secure your account.\n\nCheck activity at myaccount.google.com/security.\n\nThe Google Accounts Team",
+    "redFlags": [],
+    "explanation": "This notification comes from Google's legitimate security domain, gives the user a choice rather than a demand, and points to the real account settings page instead of an embedded login form."
+  },
+  {
+    "id": 7,
+    "type": "phishing",
+    "channel": "email",
+    "from": "ceo.office@yourcompanyname-exec.com",
+    "subject": "Quick task before my flight",
+    "body": "Hi, I'm heading into a board meeting shortly and need you to purchase $500 in gift cards for a client appreciation gift. Please buy them today and send me the codes before I land. Keep this between us for now, I'll explain later.\n\nThanks,\nYour CEO",
+    "redFlags": [
+      "Sender domain is a lookalike of the real company domain with '-exec' appended",
+      "Request for gift card codes, a common irreversible payment method abused in scams",
+      "Request for secrecy ('keep this between us')",
+      "Urgency combined with the sender being unreachable ('before I land')",
+      "Unusual request coming outside normal approval channels"
+    ],
+    "explanation": "This is a classic CEO fraud / business email compromise (BEC) attempt. The combination of urgency, secrecy, an irreversible payment method, and a spoofed executive domain are all major red flags."
+  },
+  {
+    "id": 8,
+    "type": "legitimate",
+    "channel": "email",
+    "from": "notifications@slack.com",
+    "subject": "You have 3 unread messages in #project-updates",
+    "body": "Hi there,\n\nYou have 3 new messages waiting for you in #project-updates.\n\nOpen Slack to catch up, or visit slack.com to manage your notification settings.\n\n– The Slack Team",
+    "redFlags": [],
+    "explanation": "A routine, low-stakes notification from a consistent, legitimate sending domain with no request for credentials or sensitive data."
+  },
+  {
+    "id": 9,
+    "type": "phishing",
+    "channel": "email",
+    "from": "support@apple-id-verify-center.com",
+    "subject": "Your Apple ID has been locked",
+    "body": "Dear Customer,\n\nWe noticed suspicious activity on your Apple ID. Your account has been temporarily locked for your protection.\n\nTo restore access, please verify your information here: http://appleid-unlock-secure.com/login\n\nIf you do not verify within 24 hours, your account will be permanently deleted along with all your data.\n\nApple Support",
+    "redFlags": [
+      "Sender and link domains are not apple.com",
+      "Generic 'Dear Customer' greeting",
+      "Exaggerated threat (permanent account deletion)",
+      "Urgency with a 24-hour countdown",
+      "Link uses words like 'secure' and 'verify' to appear trustworthy while being hosted on an unrelated domain"
+    ],
+    "explanation": "Apple will never ask users to 'verify' credentials via an emailed link outside of apple.com, and the invented domain plus exaggerated threat are typical of credential-harvesting phishing."
+  },
+  {
+    "id": 10,
+    "type": "legitimate",
+    "channel": "email",
+    "from": "team@notion.so",
+    "subject": "Your weekly workspace digest",
+    "body": "Hey,\n\nHere's what happened in your workspace this week: 12 pages edited, 3 new comments, and 1 new team member joined.\n\nSee the full digest at notion.so/your-workspace.\n\nHappy building,\nThe Notion Team",
+    "redFlags": [],
+    "explanation": "An informational digest email from the platform's real domain that contains no urgent call to action and no request for credentials."
+  }
+]
